@@ -1,9 +1,12 @@
+@import "./styles/protocol-tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    /* Legacy production theme (unchanged) */
     --background: 27 27 27;
     --foreground: 225 225 225;
     --muted: 115 115 115;
@@ -19,6 +22,11 @@
 
   .custom-bg {
     @apply bg-background/20 border border-accent/30 border-solid backdrop-blur-[6px] shadow-glass-inset hover:shadow-glass-sm;
+  }
+
+  /* Protocol surface utility — opt-in only (used by /protocol) */
+  .protocol-panel {
+    @apply border border-protocol-emerald/20 bg-protocol-deep-emerald/30 shadow-protocol-inset backdrop-blur-[6px];
   }
 }
 

@@ -1,0 +1,52 @@
+/**
+ * MHP DOOMSDAY — Protocol design tokens (M1)
+ * Additive only. Does not override legacy --background / --accent.
+ */
+
+:root {
+  /* Brand palette — space-separated RGB for Tailwind alpha support */
+  --protocol-obsidian: 8 11 9;
+  --protocol-deep-emerald: 24 59 45;
+  --protocol-emerald: 54 168 120;
+  --protocol-muted-green: 165 185 151;
+  --protocol-silver: 184 185 179;
+  --protocol-dark-red: 111 37 37;
+  --protocol-antique-gold: 198 167 106;
+
+  /* Hex mirrors for non-Tailwind consumers (canvas, three materials, docs) */
+  --protocol-obsidian-hex: #080b09;
+  --protocol-deep-emerald-hex: #183b2d;
+  --protocol-emerald-hex: #36a878;
+  --protocol-muted-green-hex: #a5b997;
+  --protocol-silver-hex: #b8b9b3;
+  --protocol-dark-red-hex: #6f2525;
+  --protocol-antique-gold-hex: #c6a76a;
+
+  /* Semantic aliases for the 2027 surface */
+  --protocol-surface: var(--protocol-obsidian);
+  --protocol-surface-elevated: var(--protocol-deep-emerald);
+  --protocol-text: var(--protocol-silver);
+  --protocol-text-muted: var(--protocol-muted-green);
+  --protocol-accent: var(--protocol-emerald);
+  --protocol-warning: var(--protocol-dark-red);
+  --protocol-highlight: var(--protocol-antique-gold);
+}
+
+/* Scoped theme for the parallel /protocol experience */
+.theme-protocol {
+  color: rgb(var(--protocol-text));
+  background-color: rgb(var(--protocol-surface));
+}
+
+.theme-protocol ::selection {
+  background: rgb(var(--protocol-emerald) / 0.35);
+  color: rgb(var(--protocol-silver));
+}
+
+/* Reduced motion: kill decorative protocol motion only */
+@media (prefers-reduced-motion: reduce) {
+  .theme-protocol .protocol-motion {
+    animation: none !important;
+    transition: none !important;
+  }
+}
